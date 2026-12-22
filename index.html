@@ -2,13 +2,13 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sebastián & Romina | Invitación</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:#5e5142}
-body{min-height:100vh;background:radial-gradient(ellipse at center,#fffdf8 0,#f0e8dc 72%,#e7ddcf 100%);display:grid;place-items:center;overflow-x:hidden}
-main{width:min(100%,1100px);min-height:100vh;padding:24px 18px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.kicker{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9a8769;margin-bottom:16px;text-align:center}
-.stage{position:relative;width:min(100%,920px);aspect-ratio:3/2;display:grid;place-items:center;isolation:isolate}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:0;font-family:Georgia,'Times New Roman',serif;color:#5e5142}
+body{height:100%;background:radial-gradient(ellipse at center,#fffdf8 0,#f0e8dc 72%,#e7ddcf 100%);display:grid;place-items:center;overflow:hidden}
+main{width:100%;height:100%;min-height:0;padding:clamp(6px,2vh,18px) clamp(8px,2vw,18px);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.kicker{font:clamp(8px,1.4vh,10px) Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#9a8769;margin-bottom:clamp(3px,1vh,10px);text-align:center;flex:0 0 auto}
+.stage{position:relative;width:min(100%,calc((100vh - 54px)*1.5));height:auto;max-height:calc(100% - 34px);aspect-ratio:3/2;display:grid;place-items:center;isolation:isolate;flex:0 1 auto;min-height:0}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 32px #59452b22);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1s}
-.hint{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8c7c67;margin-top:13px;text-align:center}
+.hint{font:clamp(8px,1.35vh,10px) Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase;color:#8c7c67;margin-top:clamp(3px,1vh,9px);text-align:center;flex:0 0 auto}
 .open-card{position:absolute;z-index:3;left:50%;top:56%;width:min(53%,460px);min-height:48%;transform:translate(-50%,35%) scale(.94);opacity:0;pointer-events:none;background:linear-gradient(145deg,#fffefa,#f8f2e8);border:1px solid #d8c39d;box-shadow:0 12px 38px #4c3b262e;padding:clamp(16px,3vw,32px);text-align:center;transition:transform 1.05s cubic-bezier(.2,.72,.2,1),opacity .6s ease .12s;display:flex;flex-direction:column;justify-content:center}
 .open-card:before{content:"";position:absolute;inset:9px;border:1px solid #d6c39e;pointer-events:none}
 .monogram{font-size:clamp(21px,3vw,31px);letter-spacing:2px;color:#a48756;margin-bottom:7px}
@@ -28,11 +28,12 @@ button:hover{background:#eee4d2;transform:translateY(-1px)}button:focus-visible{
 .open .hint{opacity:0}
 .open .seal-glow{opacity:0}
 @media(max-width:620px){
- main{padding:20px 8px}.stage{width:100%;aspect-ratio:1/1.05}.photo{object-fit:contain}
- .open-card{width:68%;min-height:45%;top:57%;padding:14px 12px;transform:translate(-50%,30%) scale(.92)}
+ main{padding:5px 6px}.stage{width:min(100%,calc((100vh - 48px)*1.5));max-height:calc(100% - 30px);aspect-ratio:3/2}.photo{object-fit:contain}
+ .open-card{width:53%;min-height:48%;top:56%;padding:clamp(8px,2vw,14px) clamp(7px,2vw,12px);transform:translate(-50%,30%) scale(.92)}
  .open .open-card{transform:translate(-50%,-36%) scale(1)}
- .details{font-size:7px;letter-spacing:1.2px}.copy{font-size:11px;margin:6px auto}.rule{margin:7px auto}
+ .details{font-size:7px;letter-spacing:1.2px}.copy{font-size:clamp(9px,2.8vw,11px);margin:6px auto}.rule{margin:7px auto}
 }
+@media(max-height:420px){.kicker{display:none}.hint{font-size:7px}.stage{max-height:calc(100% - 18px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
 </style></head>
 <body><main id="experience">
@@ -48,10 +49,10 @@ button:hover{background:#eee4d2;transform:translateY(-1px)}button:focus-visible{
 </section>
 </div>
 <div class="hint" id="hint">Tocá el sello para abrir tu invitación</div>
-<div class="actions"><button id="open">Abrir invitación</button></div>
+
 </main>
 <script>
-const root=document.getElementById('experience'),open=document.getElementById('open'),hint=document.getElementById('hint');
-function show(){root.classList.add('open');hint.textContent='';open.style.display='none'}
-open.addEventListener('click',show);document.querySelector('.photo').addEventListener('click',show);
+const root=document.getElementById('experience'),hint=document.getElementById('hint');
+function show(){root.classList.add('open');hint.textContent=''}
+document.querySelector('.photo').addEventListener('click',show);
 </script></body></html>
